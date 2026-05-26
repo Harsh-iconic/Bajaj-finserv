@@ -1,0 +1,29 @@
+export const TICKET_PRIORITIES = {
+  LOW: 'low',
+  MEDIUM: 'medium',
+  HIGH: 'high',
+  URGENT: 'urgent'
+};
+
+export const TICKET_STATUSES = {
+  OPEN: 'open',
+  IN_PROGRESS: 'in_progress',
+  RESOLVED: 'resolved',
+  CLOSED: 'closed'
+};
+
+// Valid status transitions
+export const ALLOWED_TRANSITIONS = {
+  [TICKET_STATUSES.OPEN]: [TICKET_STATUSES.IN_PROGRESS],
+  [TICKET_STATUSES.IN_PROGRESS]: [TICKET_STATUSES.OPEN, TICKET_STATUSES.RESOLVED],
+  [TICKET_STATUSES.RESOLVED]: [TICKET_STATUSES.IN_PROGRESS, TICKET_STATUSES.CLOSED],
+  [TICKET_STATUSES.CLOSED]: [] // Terminal state
+};
+
+// SLA Targets in hours
+export const SLA_TARGETS_HOURS = {
+  [TICKET_PRIORITIES.URGENT]: 1,
+  [TICKET_PRIORITIES.HIGH]: 4,
+  [TICKET_PRIORITIES.MEDIUM]: 24,
+  [TICKET_PRIORITIES.LOW]: 72
+};
